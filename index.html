@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#stage {
+    position: relative;
+    width: min(100vw, 93.828125vh);
+    height: min(100vh, 106.578vw);
+    aspect-ratio: 1201 / 1280;
+    container-type: inline-size;
+    overflow: hidden;
+}
+
+#background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+#password-area {
+    position: absolute;
+    left: 22.4%;
+    top: 70.85%;
+    width: 37.7%;
+    height: 12.2%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4%;
+}
+
+.digit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+    font-family: Arial, sans-serif;
+    font-size: 5cqw;
+    font-weight: 500;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#password {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: text;
+    font-size: 16px;
+}
+
+#key-button {
+    position: absolute;
+    left: 63.5%;
+    top: 72%;
+    width: 22%;
+    height: 10%;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#animation {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: none;
+    z-index: 5;
+}
+
+#stage.playing #password-area,
+#stage.playing #key-button {
+    display: none;
+}
+
+#stage.playing #animation {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div id="stage">
+
+    <img id="background" src="images/background.png">
+
+    <div id="password-area">
+        <div class="digit" id="d0"></div>
+        <div class="digit" id="d1"></div>
+        <div class="digit" id="d2"></div>
+        <div class="digit" id="d3"></div>
+
+        <input
+            id="password"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            autocomplete="off"
+            aria-label="Введіть пароль"
+        >
+    </div>
+
+    <button id="key-button" aria-label="Підтвердити пароль"></button>
+
+    <video
+        id="animation"
+        playsinline
+        preload="auto"
+    ></video>
+
+</div>
+
+<script>
+const stage = document.getElementById("stage");
+const password = document.getElementById("password");
+const animation = document.getElementById("animation");
+const keyButton = document.getElementById("key-button");
+
+let playing = false;
+
+function updateDigits() {
+    for (let i = 0; i < 4; i++) {
+        document.getElementById("d" + i).textContent =
+            password.value[i] || "";
+    }
+}
+
+function checkPassword() {
+    if (playing || password.value.length !== 4) return;
+
+    playing = true;
+    stage.classList.add("playing");
+
+    animation.src = password.value === "1353"
+        ? "animations/success.webm"
+        : "animations/error.webm";
+
+    animation.currentTime = 0;
+
+    animation.play().catch(() => {
+        resetScreen();
+        alert("Не вдалося відтворити анімацію. Перевір назву та формат файлу.");
+    });
+}
+
+function resetScreen() {
+    animation.pause();
+    animation.removeAttribute("src");
+    animation.load();
+
+    password.value = "";
+    updateDigits();
+
+    stage.classList.remove("playing");
+    playing = false;
+}
+
+password.addEventListener("input", () => {
+    password.value = password.value.replace(/[^0-9]/g, "").slice(0, 4);
+    updateDigits();
+
+    if (password.value.length === 4) {
+        checkPassword();
+    }
+});
+
+password.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        checkPassword();
+    }
+});
+
+keyButton.addEventListener("click", checkPassword);
+
+animation.addEventListener("ended", resetScreen);
+
+</script>
+
+</body>
+</html>
