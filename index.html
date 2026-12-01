@@ -206,54 +206,10 @@ animation.addEventListener("ended", resetScreen);
 
 </script>
 
-    <style>
-#helloNotification {
-  display: none;
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #222;
-  color: white;
-  padding: 18px 30px;
-  border-radius: 12px;
-  z-index: 9999;
-  font-size: 20px;
-  box-shadow: 0 4px 15px #0008;
+if (secretCode === "1234") {
+    alert("привіт");
+    secretCode = "";
 }
-</style>
-
-<div id="helloNotification">ВІДЕО ТРАНСЛЯЦІЯ УСПІШНО ЗАВЕРШЕНА! ТРИВАЛІСТЬ 10.59.59 гаразд жартую</div>
-
-<script>
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    if (document.activeElement.tagName === "INPUT") {
-      return;
-    }
-  }
-});
-
-let secretCode = "";
-
-document.addEventListener("keydown", function(event) {
-  if (event.key.length === 1) {
-    secretCode += event.key;
-    secretCode = secretCode.slice(-4);
-
-    if (secretCode === "1234") {
-      const notification = document.getElementById("helloNotification");
-      notification.style.display = "block";
-
-      setTimeout(() => {
-        notification.style.display = "none";
-      }, 3000);
-
-      secretCode = "";
-    }
-  }
-});
-</script>
 
 </body>
 </html>
