@@ -167,6 +167,10 @@ function checkPassword() {
     alert("ГЕОЛОКАЦІЯ УСПІШНО НАДІСЛАНА! гаразд жартую це Еклєр:>");
     resetScreen();
     return;
+        if (password.value === "1111") {
+    alert("Подумай трошка, я тя умаляю");
+    resetScreen();
+    return;
     }
 
     animation.src = password.value === "1353"
