@@ -167,12 +167,6 @@ function checkPassword() {
     ? "animations/InShot_20261130_235050454.mp4"
     : "animations/InShot_20261130_023248206.mp4";
 
-    animation.currentTime = 0;
-    animation.src = password.value === "1234"
-    ? "animations/InShot"
-
-    animation.currentTime = 0;
-
     animation.play().catch(() => {
         resetScreen();
         alert("ВІДЕОЗАПИС УСПІШНО НАДІСЛАНО, ТРИВАЛІСТЬ: 10.56.41 жартую це Еклєр:3");
